@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions and answers | EMPIRE EDU HUB</title>
+<link rel="icon" href="images/logo.png">
+<meta name="description" content="Ask EMPIRE EDU HUB about JAMB, Post-UTME, SSCE, CAC registration and admissions. Read answers to other people's questions.">
+<style>
+:root{
+  --bg:#06201A; --hero:#0A3027; --card:#0A2B23; --card2:#0D3A2F; --shot:#11463A;
+  --line:rgba(255,255,255,.1); --text:#E6F5EF; --muted:#8FB5A8; --dim:#5F8A7C;
+  --green:#34D399; --gold:#F5B942; --teal:#5EEAD4; --orange:#FB923C;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:1px}
+.logo img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.logo span{color:var(--gold)}
+nav .links{display:flex;gap:18px;font-size:14px;color:var(--muted)}
+nav .links a:hover,nav .links a.on{color:var(--gold)}
+
+.hero{background:var(--hero);padding:34px 20px 30px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:5px 12px;border-radius:999px;background:rgba(245,185,66,.16);color:#F8CF7A}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:blink 1.8s ease-in-out infinite}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.15;font-weight:600;margin:16px 0 8px;color:#fff}
+.bio{color:var(--muted);max-width:520px;margin:0 0 22px}
+.btn{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:8px;font-size:15px;font-weight:500;border:1px solid rgba(255,255,255,.25);transition:transform .2s;cursor:pointer;font-family:inherit;background:transparent;color:var(--text)}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--gold);color:#1A1203;border-color:transparent}
+
+section{padding:12px 20px 28px}
+h2{font-size:13px;font-weight:500;color:var(--dim);margin:0 0 14px;letter-spacing:.5px}
+
+.qa{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.qa .meta{margin:0 0 4px;font-size:13px;color:var(--gold);font-weight:500}
+.qa h3{margin:0 0 10px;font-size:17px;font-weight:600;color:#fff}
+.qa .al{margin:0 0 2px;font-size:12px;color:var(--green);font-weight:500}
+.qa .ans{margin:0;color:var(--muted);font-size:15px;white-space:pre-line}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--muted)}
+.rbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+
+.rform{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:20px;display:grid;gap:14px}
+.rform h3{margin:0;font-size:18px;font-weight:600;color:#fff}
+.rform .f{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.rform input[type=text],.rform textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--text);font:inherit;font-size:15px}
+.rform textarea{min-height:110px;resize:vertical}
+.rform button{justify-self:start;border:none}
+#thanks,#err{display:none;margin-top:14px;border-radius:12px;padding:16px;font-size:15px}
+#thanks{background:var(--card2);color:var(--green)}
+#err{background:var(--card2);color:var(--orange)}
+
+.contact{background:var(--gold);color:#1A1203;padding:18px 20px}
+.contact h2{font-size:18px;font-weight:600;color:#1A1203;margin:0 0 2px;letter-spacing:0}
+.contact p{margin:0 0 8px;font-size:14px;color:#3D2D08}
+.contact a{display:block;font-weight:500;font-size:14px;padding:2px 0}
+.contact a:hover{text-decoration:underline}
+footer{padding:14px 20px;text-align:center;font-size:13px;color:var(--dim)}
+
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){nav .links{gap:12px;font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <a class="logo" href="index.html"><img src="images/logo.png" alt="EMPIRE EDU HUB logo" onerror="this.remove()">EMPIRE<span>.</span></a>
+  <div class="links"><a href="index.html">Home</a><a class="on" href="questions.html">Questions</a><a href="index.html#contact">Contact</a></div>
+</nav>
+
+<header class="hero">
+  <span class="badge"><i></i>Ask us anything</span>
+  <h1>Questions and answers</h1>
+  <p class="bio">Ask about JAMB, Post-UTME, SSCE, CAC registration or admissions. We answer here so everyone can learn from it.</p>
+  <a class="btn main" href="#ask">Ask a question</a>
+</header>
+
+<!-- ===== ANSWERED QUESTIONS: add them in the file questions.js (not here) ===== -->
+<section id="answers" style="padding-top:26px">
+  <h2>Recent answers</h2>
+  <div id="qlist"></div>
+  <div class="empty" id="qempty" style="display:none">No answers yet. Be the first to ask a question below.</div>
+  <div class="rbtns"><button class="btn" type="button" id="qmore" style="display:none">Show more questions</button></div>
+</section>
+<script src="questions.js"></script>
+<script>
+(function(){
+  var list=document.getElementById('qlist'),more=document.getElementById('qmore'),empty=document.getElementById('qempty'),shown=5,cards=[];
+  function fmt(s){var d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+  function build(items){
+    list.textContent='';
+    cards=items.map(function(q){
+      var d=document.createElement('article');d.className='qa';
+      var m=document.createElement('p');m.className='meta';
+      m.textContent=[q.name||'Anonymous',q.date||fmt(q.createdAt)].filter(Boolean).join(' · ');
+      var h=document.createElement('h3');h.textContent=q.question||'';
+      var al=document.createElement('p');al.className='al';al.textContent='Answer';
+      var a=document.createElement('p');a.className='ans';a.textContent=q.answer||'';
+      d.appendChild(m);d.appendChild(h);d.appendChild(al);d.appendChild(a);
+      list.appendChild(d);return d;
+    });
+    render();
+  }
+  function render(){
+    cards.forEach(function(c,i){c.style.display=i<shown?'':'none';});
+    more.style.display=cards.length>shown?'inline-flex':'none';
+    empty.style.display=cards.length?'none':'';
+  }
+  more.addEventListener('click',function(){shown+=5;render();});
+  var manual=window.QUESTIONS||[];
+  build(manual);
+  fetch('/api/public').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+    build((d.questions||[]).concat(manual));
+  }).catch(function(){});
+})();
+</script>
+<!-- ===== END OF ANSWERED QUESTIONS ===== -->
+
+<!-- ===== START OF ASK FORM: questions arrive in admin.html ===== -->
+<section id="ask">
+  <h2>Ask your question</h2>
+  <form class="rform" id="qform" name="questions" method="POST">
+    <h3>Send us your question</h3>
+    <p style="display:none"><label>Don’t fill this out: <input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <div><label class="f" for="qn">Your name (optional)</label><input type="text" id="qn" name="name" autocomplete="name"></div>
+    <div><label class="f" for="qq">Your question</label><textarea id="qq" name="question" required></textarea></div>
+    <button class="btn main" type="submit">Send question</button>
+  </form>
+  <div id="thanks">Thank you! Your question has been sent. We will answer it here once it is ready.</div>
+  <div id="err">Your question could not be sent. Try again, or message us on WhatsApp.</div>
+</section>
+<script>
+(function(){
+  var f=document.getElementById('qform');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f);
+    var body={type:'question',name:d.get('name'),question:d.get('question'),website:d.get('website')};
+    fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){if(!r.ok)throw 0;f.style.display='none';document.getElementById('err').style.display='none';document.getElementById('thanks').style.display='block';})
+      .catch(function(){document.getElementById('err').style.display='block';});
+  });
+})();
+</script>
+<!-- ===== END OF ASK FORM ===== -->
+
+<div class="contact" id="contact">
+  <h2>Contact us</h2>
+  <p>Need a quick answer? Message us directly.</p>
+  <a href="https://wa.me/2348130238422">WhatsApp: 0813 023 8422</a>
+  <a href="tel:+2348081659466">Call: 0808 165 9466</a>
+</div>
+
+<footer>© 2026 EMPIRE EDU HUB · AGB_EMPIRE</footer>
+
+</div>
+</body>
+</html>

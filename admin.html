@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | EMPIRE EDU HUB</title>
+<style>
+:root{--bg:#06201A;--hero:#0A3027;--card:#0A2B23;--card2:#0D3A2F;--line:rgba(255,255,255,.1);--text:#E6F5EF;--muted:#8FB5A8;--dim:#5F8A7C;--green:#34D399;--gold:#F5B942;--orange:#FB923C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.logo{font-weight:600;font-size:18px;letter-spacing:1px}.logo span{color:var(--gold)}
+.logo small{font-size:13px;color:var(--muted);font-weight:400;letter-spacing:0;margin-left:6px}
+nav button{background:none;border:none;color:var(--muted);font:inherit;font-size:13px;cursor:pointer}
+.hero{background:var(--hero);padding:22px 20px}
+h1{margin:0;font-size:24px;font-weight:600;color:#fff}
+.sub{color:var(--muted);font-size:14px;margin:2px 0 0}
+section{padding:18px 20px 6px}
+h2{font-size:13px;font-weight:500;color:var(--dim);margin:0 0 12px;letter-spacing:.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.meta{margin:0;font-size:12px;color:var(--gold);font-weight:500}
+.q{margin:2px 0 10px;font-weight:600;color:#fff}
+.stars{color:var(--gold);font-size:18px;letter-spacing:2px}
+.who{font-size:13px;color:var(--muted);margin:2px 0 10px}
+textarea,input[type=password]{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--text);font:inherit;font-size:15px}
+textarea{min-height:80px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:8px;font:inherit;font-size:14px;font-weight:500;border:1px solid rgba(255,255,255,.25);background:transparent;color:var(--text);cursor:pointer}
+.btn.gold{background:var(--gold);color:#1A1203;border-color:transparent}
+.btn.green{background:var(--green);color:#04281E;border-color:transparent}
+.btn:disabled{opacity:.5;cursor:default}
+.empty{color:var(--muted);font-size:14px;padding:4px 0 12px}
+.msg{margin:10px 0 0;font-size:14px;color:var(--orange);min-height:20px}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px}
+summary{padding:12px 14px;cursor:pointer;font-size:14px;color:var(--muted)}
+.pub{padding:0 14px 14px}
+.pub .item{border-top:1px solid var(--line);padding:10px 0}
+.pub .item p{margin:0;font-size:14px}
+.pub .t{color:#fff;font-weight:600}
+.pub .a{color:var(--muted)}
+.btn.sm{height:30px;padding:0 12px;font-size:13px;margin-top:8px}
+#login{max-width:420px;margin:0 auto;padding:28px 20px}
+#login h1{margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="login">
+  <h1>Admin login</h1>
+  <label for="pw" class="sub">Password</label>
+  <input type="password" id="pw" autocomplete="current-password">
+  <div class="row"><button class="btn gold" id="go" type="button">Log in</button></div>
+  <p class="msg" id="lmsg"></p>
+</div>
+
+<div id="app" style="display:none">
+  <nav><span class="logo">EMPIRE<span>.</span><small>Admin</small></span><button type="button" id="out">Log out</button></nav>
+  <header class="hero"><h1>Waiting for you</h1><p class="sub" id="sum"></p></header>
+  <section><h2>QUESTIONS</h2><div id="ql"></div></section>
+  <section><h2>REVIEWS</h2><div id="rl"></div></section>
+  <section>
+    <h2>ALREADY PUBLISHED</h2>
+    <details><summary id="pq">Answers</summary><div class="pub" id="pql"></div></details>
+    <details><summary id="pr">Reviews</summary><div class="pub" id="prl"></div></details>
+  </section>
+  <p class="msg" id="msg" style="padding:0 20px 24px"></p>
+</div>
+
+</div>
+<script>
+(function(){
+  var pw=sessionStorage.getItem('adminpw')||'';
+  function $(i){return document.getElementById(i);}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  function fmt(s){var d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+  function api(body){
+    return fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json','x-admin-password':pw},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong.');return j;});});
+  }
+  function say(t){$('msg').textContent=t||'';}
+  function act(body,btn){
+    if(btn)btn.disabled=true;say('');
+    api(body).then(load).catch(function(e){if(btn)btn.disabled=false;say(e.message);});
+  }
+
+  function qCard(q){
+    var c=el('div','card');
+    c.appendChild(el('p','meta',(q.name||'Anonymous')+' · '+fmt(q.createdAt)));
+    c.appendChild(el('p','q',q.question));
+    var ta=el('textarea');ta.placeholder='Type your answer here';c.appendChild(ta);
+    var row=el('div','row');
+    var ok=el('button','btn gold','Answer and publish');ok.type='button';
+    ok.onclick=function(){act({action:'answer',id:q.id,answer:ta.value},ok);};
+    var del=el('button','btn','Delete');del.type='button';
+    del.onclick=function(){if(confirm('Delete this question?'))act({action:'delete',id:q.id},del);};
+    row.appendChild(ok);row.appendChild(del);c.appendChild(row);return c;
+  }
+  function rCard(r){
+    var c=el('div','card');
+    c.appendChild(el('div','stars',new Array(r.rating+1).join('★')));
+    c.appendChild(el('p','',r.review));
+    c.appendChild(el('p','who',r.name+(r.institution?' · '+r.institution:'')+' · '+fmt(r.createdAt)));
+    var row=el('div','row');
+    var ok=el('button','btn green','Approve');ok.type='button';
+    ok.onclick=function(){act({action:'approve',id:r.id},ok);};
+    var del=el('button','btn','Delete');del.type='button';
+    del.onclick=function(){if(confirm('Delete this review?'))act({action:'delete',id:r.id},del);};
+    row.appendChild(ok);row.appendChild(del);c.appendChild(row);return c;
+  }
+  function pubItem(kind,x){
+    var d=el('div','item');
+    if(kind==='question'){d.appendChild(el('p','t',x.question));d.appendChild(el('p','a',x.answer));}
+    else{d.appendChild(el('p','t',new Array(x.rating+1).join('★')+' '+x.name));d.appendChild(el('p','a',x.review));}
+    var b=el('button','btn sm','Remove from site');b.type='button';
+    b.onclick=function(){if(confirm('Remove this from the public page?'))act({action:'remove',kind:kind,id:x.id},b);};
+    d.appendChild(b);return d;
+  }
+  function fill(box,items,build,emptyText){
+    box.textContent='';
+    if(!items.length){box.appendChild(el('p','empty',emptyText));return;}
+    items.forEach(function(i){box.appendChild(build(i));});
+  }
+  function draw(d){
+    var nq=d.questions.length,nr=d.reviews.length;
+    $('sum').textContent=(nq+nr)?(nq+' question'+(nq===1?'':'s')+' and '+nr+' review'+(nr===1?'':'s')+' need action.'):'Nothing is waiting.';
+    fill($('ql'),d.questions,qCard,'No new questions.');
+    fill($('rl'),d.reviews,rCard,'No new reviews.');
+    var pq=d.published.questions,pr=d.published.reviews;
+    $('pq').textContent=pq.length+' answer'+(pq.length===1?'':'s')+' live';
+    $('pr').textContent=pr.length+' review'+(pr.length===1?'':'s')+' live';
+    fill($('pql'),pq,function(x){return pubItem('question',x);},'None yet.');
+    fill($('prl'),pr,function(x){return pubItem('review',x);},'None yet.');
+  }
+  function load(){return api({action:'list'}).then(function(d){$('login').style.display='none';$('app').style.display='block';draw(d);});}
+  function login(){
+    pw=$('pw').value;$('lmsg').textContent='';
+    load().then(function(){sessionStorage.setItem('adminpw',pw);}).catch(function(e){pw='';$('lmsg').textContent=e.message;});
+  }
+  $('go').onclick=login;
+  $('pw').addEventListener('keydown',function(e){if(e.key==='Enter')login();});
+  $('out').onclick=function(){sessionStorage.removeItem('adminpw');location.reload();};
+  if(pw)load().catch(function(){sessionStorage.removeItem('adminpw');pw='';});
+})();
+</script>
+</body>
+</html>

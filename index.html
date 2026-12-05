@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMPIRE EDU HUB | Simplifying education, empowering your future</title>
+<link rel="icon" href="images/logo.png">
+<meta name="description" content="JAMB Registration, Post-UTME Registration, SSCE Registration, Educational Consultations, Online Payment, CAC Registration and General Digital Services.">
+<style>
+/* ===== COLORS: change these to restyle the whole site ===== */
+:root{
+  --bg:#06201A; --hero:#0A3027; --card:#0A2B23; --card2:#0D3A2F; --shot:#11463A;
+  --line:rgba(255,255,255,.1); --text:#E6F5EF; --muted:#8FB5A8; --dim:#5F8A7C;
+  --green:#34D399; --gold:#F5B942; --teal:#5EEAD4; --orange:#FB923C;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* nav */
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:1px}
+.logo img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.logo span{color:var(--gold)}
+nav .links{display:flex;gap:18px;font-size:14px;color:var(--muted)}
+nav .links a:hover{color:var(--gold)}
+
+/* hero */
+.hero{background:var(--hero);padding:34px 20px 30px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:5px 12px;border-radius:999px;background:rgba(245,185,66,.16);color:#F8CF7A}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:blink 1.8s ease-in-out infinite}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.15;font-weight:600;margin:16px 0 8px;color:#fff}
+.role{font-size:17px;color:var(--green);margin:0 0 10px}
+.bio{color:var(--muted);max-width:520px;margin:0 0 22px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:8px;font-size:15px;font-weight:500;border:1px solid rgba(255,255,255,.25);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--gold);color:#1A1203;border-color:transparent;animation:glow 2.4s infinite}
+.hero .badge,.hero h1,.hero .role,.hero .bio,.hero .btns{animation:up .7s ease both}
+.hero h1{animation-delay:.1s}.hero .role{animation-delay:.2s}.hero .bio{animation-delay:.3s}.hero .btns{animation-delay:.4s}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:22px 20px}
+.stat{background:var(--card2);border-radius:10px;padding:14px;text-align:center}
+.stat b{display:block;font-size:24px;font-weight:600}
+.stat span{font-size:12px;color:var(--muted)}
+
+/* sections */
+section{padding:12px 20px 28px}
+h2{font-size:13px;font-weight:500;color:var(--dim);margin:0 0 14px;letter-spacing:.5px}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.svc{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;font-weight:500;font-size:15px;transition:transform .2s,border-color .2s}
+.svc:hover{transform:translateY(-3px);border-color:var(--gold)}
+.svc svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* picture slots */
+.shot{position:relative;background:var(--shot);display:flex;align-items:center;justify-content:center;color:var(--green);font-size:13px;text-align:center;padding:10px;overflow:hidden}
+.shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot video{object-fit:contain;background:#000}
+
+/* featured project */
+.feature{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s}
+.feature:hover{transform:translateY(-3px);border-color:var(--gold)}
+.feature .shot{aspect-ratio:16/9}
+.feature .info{padding:18px}
+.feature h3{margin:0 0 4px;font-size:18px;font-weight:600;color:#fff}
+.feature p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.more{color:var(--gold);font-size:14px;font-weight:500}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--card2);color:var(--green);border:1px solid var(--line)}
+
+/* more projects: tap a row to open it */
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:12px;padding:16px 4px;cursor:pointer;list-style:none;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary .t{flex:1}
+summary .tag{font-size:13px;color:var(--muted);font-weight:400}
+summary .chev{width:16px;height:16px;stroke:var(--dim);fill:none;stroke-width:2;transition:transform .25s}
+details[open] .chev{transform:rotate(90deg)}
+.open{padding:0 4px 18px}
+.open .shot{aspect-ratio:16/9;border-radius:10px;margin-bottom:12px}
+.open p{margin:0;color:var(--muted);font-size:15px}
+
+/* educational consulting */
+.consult{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:14px;padding:22px}
+.consult h3{margin:0 0 6px;font-size:18px;font-weight:600;color:#fff}
+.consult p{margin:0 0 18px;color:var(--muted);font-size:15px}
+
+.consult .tg{font-style:italic;color:var(--gold);margin:0 0 16px;font-size:14px}
+.consult .sl{font-size:13px;color:var(--dim);margin:0 0 10px}
+.csv{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.csv li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;background:var(--card2);border-radius:8px;padding:10px 12px}
+.csv li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:6px;flex:none}
+@media (max-width:520px){.csv{grid-template-columns:1fr}}
+
+/* reviews */
+.rev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:10px}
+.rev .rs{color:var(--gold);font-size:18px;letter-spacing:2px}
+.rev p{margin:6px 0 8px;color:var(--text);font-size:15px}
+.rev span.who{color:var(--muted);font-size:13px}
+.rform{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:16px;display:none;gap:12px;margin-top:12px}
+.rform h3{margin:0;font-size:18px;font-weight:600;color:#fff}
+.rform .f{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.rform input[type=text],.rform textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--text);font:inherit;font-size:15px}
+.rform textarea{min-height:80px;resize:vertical}
+.stars{display:inline-flex;flex-direction:row-reverse;gap:4px;justify-content:flex-end}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{font-size:28px;line-height:1;color:var(--dim);cursor:pointer;transition:color .15s,transform .15s}
+.stars label:hover,.stars label:hover~label,.stars input:checked~label{color:var(--gold)}
+.stars label:hover{transform:scale(1.15)}
+.stars input:focus-visible+label{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.rform button{cursor:pointer;font-family:inherit;border:none;justify-self:start}
+#thanks,#err{display:none;margin-top:12px;border-radius:12px;padding:16px;font-size:15px}
+#thanks{background:var(--card2);color:var(--green)}
+#err{background:var(--card2);color:var(--orange)}
+
+.rbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.rbtns .btn{cursor:pointer;font-family:inherit;background:transparent;color:var(--text)}
+
+/* events */
+.ev{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.ev img{display:block;width:100%;height:auto}
+.ev .evb{padding:16px}
+.ev .dt{margin:0 0 4px;font-size:13px;color:var(--gold);font-weight:500}
+.ev h3{margin:0 0 6px;font-size:18px;font-weight:600;color:#fff}
+.ev .tx{margin:0 0 14px;color:var(--muted);font-size:15px}
+.ev .btn.main{animation:none}
+@media (min-width:560px){.ev:has(>img){display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:center}}
+
+/* contact */
+.contact{background:var(--gold);color:#1A1203;padding:18px 20px}
+.contact h2{font-size:18px;font-weight:600;color:#1A1203;margin:0 0 2px;letter-spacing:0}
+.contact p{margin:0 0 8px;font-size:14px;color:#3D2D08}
+.contact a{display:block;font-weight:500;font-size:14px;padding:2px 0}
+.contact a:hover{text-decoration:underline}
+footer{padding:14px 20px;text-align:center;font-size:13px;color:var(--dim)}
+
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(245,185,66,.5)}50%{box-shadow:0 0 0 9px rgba(245,185,66,0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){nav .links{gap:12px;font-size:13px}.services{grid-template-columns:1fr}}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.step{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 6px}
+.step b{width:26px;height:26px;border-radius:50%;background:var(--gold);color:#1A1203;display:flex;align-items:center;justify-content:center;font-size:13px}
+.step span{font-weight:600;color:#fff;font-size:13px;line-height:1.3}
+
+/* reviews */
+.rev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:10px}
+.rev .rs{color:var(--gold);font-size:18px;letter-spacing:2px}
+.rev p{margin:6px 0 8px;color:var(--text);font-size:15px}
+.rev span.who{color:var(--muted);font-size:13px}
+.rform{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:20px;display:grid;gap:14px;margin-top:18px}
+.rform h3{margin:0;font-size:18px;font-weight:600;color:#fff}
+.rform .f{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.rform input[type=text],.rform textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--text);font:inherit;font-size:15px}
+.rform textarea{min-height:110px;resize:vertical}
+.stars{display:inline-flex;flex-direction:row-reverse;gap:4px;justify-content:flex-end}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{font-size:32px;line-height:1;color:var(--dim);cursor:pointer;transition:color .15s,transform .15s}
+.stars label:hover,.stars label:hover~label,.stars input:checked~label{color:var(--gold)}
+.stars label:hover{transform:scale(1.15)}
+.stars input:focus-visible+label{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.rform button{cursor:pointer;font-family:inherit;border:none;justify-self:start}
+#thanks,#err{display:none;margin-top:18px;border-radius:12px;padding:16px;font-size:15px}
+#thanks{background:var(--card2);color:var(--green)}
+#err{background:var(--card2);color:var(--orange)}
+
+/* contact */
+.contact{background:var(--gold);color:#1A1203;padding:18px 20px}
+.contact h2{font-size:18px;font-weight:600;color:#1A1203;margin:0 0 2px;letter-spacing:0}
+.contact p{margin:0 0 8px;font-size:14px;color:#3D2D08}
+.contact a{display:block;font-weight:500;font-size:14px;padding:2px 0}
+.contact a:hover{text-decoration:underline}
+footer{padding:14px 20px;text-align:center;font-size:13px;color:var(--dim)}
+
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(245,185,66,.5)}50%{box-shadow:0 0 0 9px rgba(245,185,66,0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){nav .links{gap:12px;font-size:13px}.services{grid-template-columns:1fr}}
+
+/* how it works */
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.step b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1A1203;display:flex;align-items:center;justify-content:center;font-size:14px}
+.step span{display:block;font-weight:600;color:#fff}
+.step p{margin:2px 0 0;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===== START OF NAV ===== -->
+<nav>
+  <a class="logo" href="#top"><img src="images/logo.png" alt="EMPIRE EDU HUB logo" onerror="this.remove()">EMPIRE<span>.</span></a>
+  <div class="links"><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="questions.html">Questions</a><a href="#contact">Contact</a></div>
+</nav>
+<!-- ===== END OF NAV ===== -->
+
+<!-- ===== START OF HERO: change the heading, tagline and text here ===== -->
+<header class="hero" id="top">
+  <span class="badge"><i></i>Trusted service</span>
+  <h1>EMPIRE EDU HUB</h1>
+  <p class="role">Simplifying education, empowering your future</p>
+  <p class="bio">Help with JAMB, SSCE and Post-UTME registration, CAC registration, online payments and educational consultations.</p>
+  <div class="btns">
+    <a class="btn main" href="https://wa.me/2348130238422">Chat on WhatsApp</a>
+    <a class="btn" href="#services">See services</a>
+  </div>
+</header>
+<!-- ===== END OF HERO ===== -->
+
+<!-- ===== START OF SERVICES: copy one .svc block to add a service, delete one to remove it ===== -->
+<section id="services" style="padding-top:26px">
+  <h2>Our services</h2>
+  <div class="services">
+    <div class="svc" style="color:var(--green)"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span style="color:var(--text)">JAMB and SSCE registration</span></div>
+    <div class="svc" style="color:var(--gold)"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span style="color:var(--text)">Educational consultations</span></div>
+    <div class="svc" style="color:var(--teal)"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg><span style="color:var(--text)">Post-UTME registration</span></div>
+    <div class="svc" style="color:var(--orange)"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg><span style="color:var(--text)">Online payment</span></div>
+    <div class="svc" style="color:var(--green)"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/></svg><span style="color:var(--text)">JAMB services</span></div>
+    <div class="svc" style="color:var(--gold)"><svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg><span style="color:var(--text)">CAC registration</span></div>
+    <div class="svc" style="color:var(--teal);grid-column:1/-1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span style="color:var(--text)">General digital and registration services</span></div>
+  </div>
+</section>
+<!-- ===== END OF SERVICES ===== -->
+
+<!-- ===== START OF UPCOMING EVENTS: add events in the file events.js (not here) ===== -->
+<section id="events">
+  <h2>Upcoming events</h2>
+  <div id="evlist"></div>
+  <div class="rev" id="evempty"><p style="margin:0">No upcoming events yet. Check back soon.</p></div>
+  <div class="rbtns"><button class="btn" type="button" id="evmore" style="display:none">Show more events</button></div>
+</section>
+<script src="events.js"></script>
+<script>
+(function(){
+  var list=document.getElementById('evlist'),more=document.getElementById('evmore'),empty=document.getElementById('evempty'),shown=2;
+  var cards=(window.EVENTS||[]).map(function(e){
+    var d=document.createElement('article');d.className='ev';
+    if(e.image){var im=document.createElement('img');im.src=e.image;im.alt=e.title||'';im.loading='lazy';im.onerror=function(){im.remove();};d.appendChild(im);}
+    var b=document.createElement('div');b.className='evb';
+    if(e.date){var dt=document.createElement('p');dt.className='dt';dt.textContent=e.date;b.appendChild(dt);}
+    var h=document.createElement('h3');h.textContent=e.title||'';b.appendChild(h);
+    if(e.text){var p=document.createElement('p');p.className='tx';p.textContent=e.text;b.appendChild(p);}
+    var a=document.createElement('a');a.className='btn main';a.textContent=e.button||'Learn more';
+    a.href=e.link||('https://wa.me/2348130238422?text='+encodeURIComponent('Hello, I want to know more about: '+(e.title||'your event')));
+    b.appendChild(a);d.appendChild(b);list.appendChild(d);return d;
+  });
+  function render(){
+    cards.forEach(function(c,i){c.style.display=i<shown?'':'none';});
+    more.style.display=cards.length>shown?'inline-flex':'none';
+    empty.style.display=cards.length?'none':'';
+  }
+  more.addEventListener('click',function(){shown+=2;render();});
+  render();
+})();
+</script>
+<!-- ===== END OF UPCOMING EVENTS ===== -->
+
+<!-- ===== START OF HOW IT WORKS ===== -->
+<section id="how">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><span>Message us</span></div>
+    <div class="step"><b>2</b><span>Tell us what you need</span></div>
+    <div class="step"><b>3</b><span>We guide you</span></div>
+  </div>
+</section>
+<!-- ===== END OF HOW IT WORKS ===== -->
+
+<!-- ===== START OF REVIEWS ===== -->
+<section id="reviews">
+  <h2>Reviews</h2>
+
+  <!-- APPROVED REVIEWS: new reviews arrive in admin.html. Tap Approve there and they show here by themselves. You can still add one by hand: copy the template below and paste it inside the list. The page shows 3 at a time; a "Show more" button shows the rest.
+  <div class="rev" data-r><div class="rs">★★★★★</div><p>“Write the review here.”</p><span class="who">Name · Institution</span></div>
+  -->
+  <div id="revlist">
+    <div class="rev" id="norev"><p style="margin:0">No reviews yet. Be the first to share your experience.</p></div>
+  </div>
+
+  <div class="rbtns">
+    <button class="btn" type="button" id="more" style="display:none">Show more reviews</button>
+    <button class="btn main" type="button" id="wbtn" aria-expanded="false" aria-controls="rform">Write a review</button>
+  </div>
+
+  <form class="rform" id="rform" name="reviews" method="POST">
+    <h3>Leave a review</h3>
+    <p style="display:none"><label>Don’t fill this out: <input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <div>
+      <span class="f">Your rating</span>
+      <div class="stars"><input type="radio" id="s5" name="rating" value="5" required><label for="s5" title="5 stars">★</label><input type="radio" id="s4" name="rating" value="4"><label for="s4" title="4 stars">★</label><input type="radio" id="s3" name="rating" value="3"><label for="s3" title="3 stars">★</label><input type="radio" id="s2" name="rating" value="2"><label for="s2" title="2 stars">★</label><input type="radio" id="s1" name="rating" value="1"><label for="s1" title="1 star">★</label></div>
+    </div>
+    <div><label class="f" for="rn">Your name</label><input type="text" id="rn" name="name" required autocomplete="name"></div>
+    <div><label class="f" for="ri">Your institution</label><input type="text" id="ri" name="institution" autocomplete="off" placeholder="Type your school name"></div>
+    <div><label class="f" for="rt">Your review</label><textarea id="rt" name="review" required></textarea></div>
+    <button class="btn main" type="submit">Send review</button>
+  </form>
+  <div id="thanks">Thank you! Your review has been sent. It will show here after we approve it.</div>
+  <div id="err">Sorry, your review could not be sent. Please try again, or message us on WhatsApp.</div>
+</section>
+<script>
+(function(){
+  var list=document.getElementById('revlist'),more=document.getElementById('more'),norev=document.getElementById('norev'),shown=3,revs=[];
+  function render(){
+    revs=[].slice.call(list.querySelectorAll('.rev[data-r]'));
+    revs.forEach(function(r,i){r.style.display=i<shown?'':'none';});
+    more.style.display=revs.length>shown?'inline-flex':'none';
+    norev.style.display=revs.length?'none':'';
+  }
+  more.addEventListener('click',function(){shown+=3;render();});
+  render();
+  fetch('/api/public').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+    (d.reviews||[]).slice().reverse().forEach(function(x){
+      var c=document.createElement('div');c.className='rev';c.setAttribute('data-r','');
+      var st=document.createElement('div');st.className='rs';st.textContent=new Array((x.rating||5)+1).join('\u2605');
+      var p=document.createElement('p');p.textContent='\u201C'+(x.review||'')+'\u201D';
+      var w=document.createElement('span');w.className='who';w.textContent=[x.name,x.institution].filter(Boolean).join(' \u00B7 ');
+      c.appendChild(st);c.appendChild(p);c.appendChild(w);list.insertBefore(c,list.firstChild);
+    });
+    render();
+  }).catch(function(){});
+  var f=document.getElementById('rform'),b=document.getElementById('wbtn');
+  b.addEventListener('click',function(){
+    var open=f.style.display==='grid';
+    f.style.display=open?'none':'grid';
+    b.setAttribute('aria-expanded',String(!open));
+    b.textContent=open?'Write a review':'Close';
+  });
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f);
+    var body={type:'review',rating:d.get('rating'),name:d.get('name'),institution:d.get('institution'),review:d.get('review'),website:d.get('website')};
+    fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){if(!r.ok)throw 0;f.style.display='none';b.style.display='none';document.getElementById('err').style.display='none';document.getElementById('thanks').style.display='block';})
+      .catch(function(){document.getElementById('err').style.display='block';});
+  });
+})();
+</script>
+<!-- ===== END OF REVIEWS ===== -->
+
+<!-- ===== START OF COMMUNITY: put your real group and channel links ===== -->
+<section id="community">
+  <h2>Join our community</h2>
+  <div class="consult">
+    <h3>Stay updated</h3>
+    <p>Join our group for education tips and updates, or follow our channel so you never miss an announcement.</p>
+    <div class="btns">
+      <!-- Replace the links below with your own group and channel links -->
+      <a class="btn main" href="https://chat.whatsapp.com/FtnAyWh0nIR1OQgnjcYwyU">Join our group</a>
+      <a class="btn" href="https://whatsapp.com/channel/0029Vb6KTZJCMY0L78ptYX2c">Follow our channel</a>
+    </div>
+  </div>
+</section>
+<!-- ===== END OF COMMUNITY ===== -->
+
+<!-- ===== START OF CONTACT ===== -->
+<div class="contact" id="contact">
+  <h2>Contact us</h2>
+  <p>Tell us what you need and we’ll reply fast.</p>
+  <a href="https://wa.me/2348130238422">WhatsApp: 0813 023 8422</a>
+  <a href="tel:+2348081659466">Call: 0808 165 9466</a>
+</div>
+<!-- ===== END OF CONTACT ===== -->
+
+<footer>© 2026 EMPIRE EDU HUB · AGB_EMPIRE</footer>
+
+</div>
+</body>
+</html>
