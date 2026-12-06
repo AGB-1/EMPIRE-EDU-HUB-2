@@ -30,6 +30,6 @@ window.EVENTS = [
     date: "Date coming soon",
     text: "A free, five-day WhatsApp program covering university admissions, choosing a course, and preparing for JAMB and Post-UTME.",
     image: "images/events/post-utme.jpeg",
-    button: "Ask about joining"
+    button: "Join the group"
   },
 ];

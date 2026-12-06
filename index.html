@@ -195,7 +195,21 @@ footer{padding:14px 20px;text-align:center;font-size:13px;color:var(--dim)}
 .step b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1A1203;display:flex;align-items:center;justify-content:center;font-size:14px}
 .step span{display:block;font-weight:600;color:#fff}
 .step p{margin:2px 0 0;color:var(--muted);font-size:14px}
+
+/* events: up to 4 side by side */
+.evgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:700px){.evgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.evgrid .ev,.evgrid .ev:has(>img){display:flex;flex-direction:column;margin-bottom:0;grid-template-columns:none}
+.evgrid .ev img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.evgrid .ev .evb{padding:12px;display:flex;flex-direction:column;flex:1}
+.evgrid .ev h3{font-size:15px;line-height:1.3}
+.evgrid .ev .tx{font-size:13px;margin-bottom:12px;flex:1}
+.evgrid .ev .btn{height:auto;min-height:36px;padding:7px 6px;justify-content:center;text-align:center;font-size:13px}
 </style>
+<script>
+window.WA_NUM='2348130238422';
+window.HUB=fetch('/api/public').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return {};});
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -214,7 +228,7 @@ footer{padding:14px 20px;text-align:center;font-size:13px;color:var(--dim)}
   <p class="role">Simplifying education, empowering your future</p>
   <p class="bio">Help with JAMB, SSCE and Post-UTME registration, CAC registration, online payments and educational consultations.</p>
   <div class="btns">
-    <a class="btn main" href="https://wa.me/2348130238422">Chat on WhatsApp</a>
+    <a class="btn main" data-wa href="https://wa.me/2348130238422">Chat on WhatsApp</a>
     <a class="btn" href="#services">See services</a>
   </div>
 </header>
@@ -235,35 +249,39 @@ footer{padding:14px 20px;text-align:center;font-size:13px;color:var(--dim)}
 </section>
 <!-- ===== END OF SERVICES ===== -->
 
-<!-- ===== START OF UPCOMING EVENTS: add events in the file events.js (not here) ===== -->
+<!-- ===== START OF UPCOMING EVENTS: add events in admin.html (or by hand in events.js) ===== -->
 <section id="events">
   <h2>Upcoming events</h2>
-  <div id="evlist"></div>
+  <div class="evgrid" id="evlist"></div>
   <div class="rev" id="evempty"><p style="margin:0">No upcoming events yet. Check back soon.</p></div>
-  <div class="rbtns"><button class="btn" type="button" id="evmore" style="display:none">Show more events</button></div>
 </section>
 <script src="events.js"></script>
 <script>
 (function(){
-  var list=document.getElementById('evlist'),more=document.getElementById('evmore'),empty=document.getElementById('evempty'),shown=2;
-  var cards=(window.EVENTS||[]).map(function(e){
-    var d=document.createElement('article');d.className='ev';
-    if(e.image){var im=document.createElement('img');im.src=e.image;im.alt=e.title||'';im.loading='lazy';im.onerror=function(){im.remove();};d.appendChild(im);}
-    var b=document.createElement('div');b.className='evb';
-    if(e.date){var dt=document.createElement('p');dt.className='dt';dt.textContent=e.date;b.appendChild(dt);}
-    var h=document.createElement('h3');h.textContent=e.title||'';b.appendChild(h);
-    if(e.text){var p=document.createElement('p');p.className='tx';p.textContent=e.text;b.appendChild(p);}
-    var a=document.createElement('a');a.className='btn main';a.textContent=e.button||'Learn more';
-    a.href=e.link||('https://wa.me/2348130238422?text='+encodeURIComponent('Hello, I want to know more about: '+(e.title||'your event')));
-    b.appendChild(a);d.appendChild(b);list.appendChild(d);return d;
-  });
-  function render(){
-    cards.forEach(function(c,i){c.style.display=i<shown?'':'none';});
-    more.style.display=cards.length>shown?'inline-flex':'none';
-    empty.style.display=cards.length?'none':'';
+  var list=document.getElementById('evlist'),empty=document.getElementById('evempty'),manual=window.EVENTS||[];
+  function wa(t){return 'https://wa.me/'+window.WA_NUM+'?text='+encodeURIComponent('Hello, I want to know more about: '+t);}
+  function build(items){
+    list.textContent='';
+    items.slice(0,4).forEach(function(e){
+      var d=document.createElement('article');d.className='ev';
+      var src=e.img||e.image;
+      if(src){var im=document.createElement('img');im.src=src;im.alt=e.title||'';im.loading='lazy';im.onerror=function(){im.remove();};d.appendChild(im);}
+      var b=document.createElement('div');b.className='evb';
+      if(e.date){var dt=document.createElement('p');dt.className='dt';dt.textContent=e.date;b.appendChild(dt);}
+      var h=document.createElement('h3');h.textContent=e.title||'';b.appendChild(h);
+      if(e.text){var p=document.createElement('p');p.className='tx';p.textContent=e.text;b.appendChild(p);}
+      var a=document.createElement('a');a.className='btn main';a.textContent=e.button||'Join the group';
+      if(e.link){a.href=e.link;a.target='_blank';a.rel='noopener';}
+      else{a.href=wa(e.title||'your event');a.setAttribute('data-evwa',e.title||'your event');}
+      b.appendChild(a);d.appendChild(b);list.appendChild(d);
+    });
+    empty.style.display=items.length?'none':'';
   }
-  more.addEventListener('click',function(){shown+=2;render();});
-  render();
+  build(manual);
+  window.HUB.then(function(d){build((d.events||[]).concat(manual));});
+  window.addEventListener('hubsettings',function(){
+    [].slice.call(document.querySelectorAll('[data-evwa]')).forEach(function(a){a.href=wa(a.getAttribute('data-evwa'));});
+  });
 })();
 </script>
 <!-- ===== END OF UPCOMING EVENTS ===== -->
@@ -307,7 +325,7 @@ footer{padding:14px 20px;text-align:center;font-size:13px;color:var(--dim)}
     <div><label class="f" for="rt">Your review</label><textarea id="rt" name="review" required></textarea></div>
     <button class="btn main" type="submit">Send review</button>
   </form>
-  <div id="thanks">Thank you! Your review has been sent. It will show here after we approve it.</div>
+  <div id="thanks">Thank you! Your review has been sent.</div>
   <div id="err">Sorry, your review could not be sent. Please try again, or message us on WhatsApp.</div>
 </section>
 <script>
@@ -321,7 +339,7 @@ footer{padding:14px 20px;text-align:center;font-size:13px;color:var(--dim)}
   }
   more.addEventListener('click',function(){shown+=3;render();});
   render();
-  fetch('/api/public').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+  window.HUB.then(function(d){
     (d.reviews||[]).slice().reverse().forEach(function(x){
       var c=document.createElement('div');c.className='rev';c.setAttribute('data-r','');
       var st=document.createElement('div');st.className='rs';st.textContent=new Array((x.rating||5)+1).join('\u2605');
@@ -369,13 +387,34 @@ footer{padding:14px 20px;text-align:center;font-size:13px;color:var(--dim)}
 <div class="contact" id="contact">
   <h2>Contact us</h2>
   <p>Tell us what you need and we’ll reply fast.</p>
-  <a href="https://wa.me/2348130238422">WhatsApp: 0813 023 8422</a>
-  <a href="tel:+2348081659466">Call: 0808 165 9466</a>
+  <a data-wa data-wa-text href="https://wa.me/2348130238422">WhatsApp: 0813 023 8422</a>
+  <a data-call href="tel:+2348081659466">Call: 0808 165 9466</a>
 </div>
 <!-- ===== END OF CONTACT ===== -->
 
-<footer>© 2026 EMPIRE EDU HUB · AGB_EMPIRE</footer>
+<footer id="sitefooter">© 2026 EMPIRE EDU HUB · AGB_EMPIRE</footer>
 
 </div>
+<script>
+/* Footer text and phone numbers come from admin.html > Site settings */
+(function(){
+  function qsa(s){return [].slice.call(document.querySelectorAll(s));}
+  function intl(n){var d=String(n||'').replace(/\D/g,'');if(d.charAt(0)==='0')d='234'+d.slice(1);return d;}
+  function nice(n){var d=String(n||'').replace(/\D/g,'');return(d.length===11&&d.charAt(0)==='0')?d.slice(0,4)+' '+d.slice(4,7)+' '+d.slice(7):String(n||'');}
+  window.HUB.then(function(d){
+    var s=d.settings||{};
+    if(s.footer){var f=document.getElementById('sitefooter');if(f)f.textContent=s.footer;}
+    if(s.whatsapp){
+      window.WA_NUM=intl(s.whatsapp);
+      qsa('[data-wa]').forEach(function(a){a.href='https://wa.me/'+window.WA_NUM;});
+      qsa('[data-wa-text]').forEach(function(a){a.textContent='WhatsApp: '+nice(s.whatsapp);});
+      window.dispatchEvent(new Event('hubsettings'));
+    }
+    if(s.call){
+      qsa('[data-call]').forEach(function(a){a.href='tel:+'+intl(s.call);a.textContent='Call: '+nice(s.call);});
+    }
+  });
+})();
+</script>
 </body>
 </html>
