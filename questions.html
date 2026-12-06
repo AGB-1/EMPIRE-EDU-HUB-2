@@ -19,14 +19,14 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:760px;margin:0 auto}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:1px}
 .logo img{width:34px;height:34px;border-radius:50%;object-fit:cover}
 .logo span{color:var(--gold)}
 nav .links{display:flex;gap:18px;font-size:14px;color:var(--muted)}
 nav .links a:hover,nav .links a.on{color:var(--gold)}
 
-.hero{background:var(--hero);padding:34px 20px 30px}
+.hero{background:var(--hero);padding:26px 18px 22px}
 .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:5px 12px;border-radius:999px;background:rgba(245,185,66,.16);color:#F8CF7A}
 .badge i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:blink 1.8s ease-in-out infinite}
 h1{font-size:clamp(28px,6vw,40px);line-height:1.15;font-weight:600;margin:16px 0 8px;color:#fff}
@@ -35,10 +35,10 @@ h1{font-size:clamp(28px,6vw,40px);line-height:1.15;font-weight:600;margin:16px 0
 .btn:hover{transform:translateY(-2px)}
 .btn.main{background:var(--gold);color:#1A1203;border-color:transparent}
 
-section{padding:12px 20px 28px}
+section{padding:10px 18px 18px}
 h2{font-size:13px;font-weight:500;color:var(--dim);margin:0 0 14px;letter-spacing:.5px}
 
-.qa{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
 .qa .meta{margin:0 0 4px;font-size:13px;color:var(--gold);font-weight:500}
 .qa h3{margin:0 0 10px;font-size:17px;font-weight:600;color:#fff}
 .qa .al{margin:0 0 2px;font-size:12px;color:var(--green);font-weight:500}
@@ -46,22 +46,26 @@ h2{font-size:13px;font-weight:500;color:var(--dim);margin:0 0 14px;letter-spacin
 .empty{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--muted)}
 .rbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 
-.rform{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:20px;display:grid;gap:14px}
+.rform{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:14px;display:grid;gap:10px}
 .rform h3{margin:0;font-size:18px;font-weight:600;color:#fff}
 .rform .f{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
 .rform input[type=text],.rform textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--text);font:inherit;font-size:15px}
-.rform textarea{min-height:110px;resize:vertical}
+.rform textarea{min-height:80px;resize:vertical}
 .rform button{justify-self:start;border:none}
 #thanks,#err{display:none;margin-top:14px;border-radius:12px;padding:16px;font-size:15px}
 #thanks{background:var(--card2);color:var(--green)}
 #err{background:var(--card2);color:var(--orange)}
 
-.contact{background:var(--gold);color:#1A1203;padding:18px 20px}
+.contact{background:var(--gold);color:#1A1203;padding:14px 18px}
 .contact h2{font-size:18px;font-weight:600;color:#1A1203;margin:0 0 2px;letter-spacing:0}
 .contact p{margin:0 0 8px;font-size:14px;color:#3D2D08}
-.contact a{display:block;font-weight:500;font-size:14px;padding:2px 0}
-.contact a:hover{text-decoration:underline}
-footer{padding:14px 20px;text-align:center;font-size:13px;color:var(--dim)}
+.contact .wc{font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:#3D2D08;margin:0 0 4px}
+.contact .num{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid rgba(26,18,3,.18)}
+.contact .num b{flex:1;font-size:16px;font-weight:600;letter-spacing:.3px;white-space:nowrap}
+.contact .num a{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;border-radius:999px;background:#1A1203;color:#FFE9B8;font-size:13px;font-weight:600}
+.contact .num a.call{background:transparent;color:#1A1203;border:1.5px solid #1A1203}
+.contact .num a:hover{opacity:.85}
+footer{padding:12px 18px;text-align:center;font-size:13px;color:var(--dim)}
 
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -88,7 +92,7 @@ window.HUB=fetch('/api/public').then(function(r){if(!r.ok)throw 0;return r.json(
 </header>
 
 <!-- ===== ANSWERED QUESTIONS: add them in the file questions.js (not here) ===== -->
-<section id="answers" style="padding-top:26px">
+<section id="answers" style="padding-top:18px">
   <h2>Recent answers</h2>
   <div id="qlist"></div>
   <div class="empty" id="qempty" style="display:none">No answers yet. Be the first to ask a question below.</div>
@@ -159,30 +163,35 @@ window.HUB=fetch('/api/public').then(function(r){if(!r.ok)throw 0;return r.json(
 <div class="contact" id="contact">
   <h2>Contact us</h2>
   <p>Need a quick answer? Message us directly.</p>
-  <a data-wa data-wa-text href="https://wa.me/2348130238422">WhatsApp: 0813 023 8422</a>
-  <a data-call href="tel:+2348081659466">Call: 0808 165 9466</a>
+  <p class="wc">WhatsApp / Call</p>
+  <div class="num" data-num="1"><b>0813 023 8422</b><a data-w href="https://wa.me/2348130238422">WhatsApp</a><a class="call" data-c href="tel:+2348130238422">Call</a></div>
+  <div class="num" data-num="2"><b>0808 165 9466</b><a data-w href="https://wa.me/2348081659466">WhatsApp</a><a class="call" data-c href="tel:+2348081659466">Call</a></div>
 </div>
 
 <footer id="sitefooter">© 2026 EMPIRE EDU HUB · AGB_EMPIRE</footer>
 
 </div>
 <script>
-/* Footer text and phone numbers come from admin.html > Site settings */
+/* Footer text and the 2 phone numbers come from admin.html > Site settings */
 (function(){
-  function qsa(s){return [].slice.call(document.querySelectorAll(s));}
+  function qsa(x){return [].slice.call(document.querySelectorAll(x));}
   function intl(n){var d=String(n||'').replace(/\D/g,'');if(d.charAt(0)==='0')d='234'+d.slice(1);return d;}
   function nice(n){var d=String(n||'').replace(/\D/g,'');return(d.length===11&&d.charAt(0)==='0')?d.slice(0,4)+' '+d.slice(4,7)+' '+d.slice(7):String(n||'');}
   window.HUB.then(function(d){
     var s=d.settings||{};
     if(s.footer){var f=document.getElementById('sitefooter');if(f)f.textContent=s.footer;}
-    if(s.whatsapp){
-      window.WA_NUM=intl(s.whatsapp);
+    [s.phone1,s.phone2].forEach(function(n,i){
+      var row=document.querySelector('[data-num="'+(i+1)+'"]');
+      if(!row)return;
+      if(!n){if(i===1)row.style.display='none';return;}
+      row.querySelector('b').textContent=nice(n);
+      row.querySelector('[data-w]').href='https://wa.me/'+intl(n);
+      row.querySelector('[data-c]').href='tel:+'+intl(n);
+    });
+    if(s.phone1){
+      window.WA_NUM=intl(s.phone1);
       qsa('[data-wa]').forEach(function(a){a.href='https://wa.me/'+window.WA_NUM;});
-      qsa('[data-wa-text]').forEach(function(a){a.textContent='WhatsApp: '+nice(s.whatsapp);});
       window.dispatchEvent(new Event('hubsettings'));
-    }
-    if(s.call){
-      qsa('[data-call]').forEach(function(a){a.href='tel:+'+intl(s.call);a.textContent='Call: '+nice(s.call);});
     }
   });
 })();

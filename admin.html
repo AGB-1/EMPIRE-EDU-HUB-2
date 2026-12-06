@@ -45,6 +45,24 @@ summary{padding:12px 14px;cursor:pointer;font-size:14px;color:var(--muted)}
 .pub .t{color:#fff;font-weight:600}
 .pub .a{color:var(--muted)}
 .btn.sm{height:30px;padding:0 12px;font-size:13px;margin-top:8px}
+.sv{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.sv:first-child{border-top:none}
+.sv .t{flex:1;font-size:14px;color:#fff;line-height:1.3}
+.sv .mini{display:flex;gap:6px;flex-basis:100%;padding-left:44px}
+.ic{width:34px;height:34px;flex:none;border-radius:8px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic img{width:24px;height:24px;object-fit:contain}
+.btn.sq{width:34px;padding:0;justify-content:center;height:34px}
+.btn.sm2{height:34px;padding:0 12px;font-size:13px}
+.igrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.igrid button{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.igrid button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.igrid button.on{border-color:var(--gold);background:rgba(245,185,66,.18);color:var(--gold)}
+.cols{display:flex;gap:10px}
+.cols button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.cols button.on{border-color:#fff}
+.own{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.own input[type=text]{width:90px;text-align:center;font-size:20px;padding:4px 8px}
 #login{max-width:420px;margin:0 auto;padding:28px 20px}
 #login h1{margin-bottom:14px}
 </style>
@@ -66,6 +84,27 @@ summary{padding:12px 14px;cursor:pointer;font-size:14px;color:var(--muted)}
   <section><h2>QUESTIONS</h2><div id="ql"></div></section>
   <section><h2>REVIEWS</h2><div id="rl"></div></section>
   <section>
+    <h2>OUR SERVICES (shown on the home page)</h2>
+    <div class="card" id="svl"></div>
+    <div class="card" id="svform">
+      <p class="meta" id="svhead">ADD A NEW SERVICE</p>
+      <label class="fl" for="svt" style="margin-top:6px">Service name</label><input type="text" id="svt" maxlength="80" placeholder="For example: Passport registration">
+      <label class="fl">Pick an icon</label>
+      <div class="igrid" id="igrid"></div>
+      <div class="own">
+        <button class="btn sm2" type="button" id="svup">Upload my own icon</button>
+        <input type="file" id="svfile" accept="image/*" style="display:none">
+        <span class="sub">or type an emoji:</span>
+        <input type="text" id="sve" maxlength="4" placeholder="🙂">
+        <span class="ic" id="svprev"></span>
+      </div>
+      <label class="fl">Colour</label>
+      <div class="cols" id="cols"></div>
+      <div class="row"><button class="btn gold" id="svsave" type="button">Add service</button><button class="btn" id="svcancel" type="button" style="display:none">Cancel</button></div>
+      <p class="msg" id="svmsg"></p>
+    </div>
+  </section>
+  <section>
     <h2>ADD AN UPCOMING EVENT</h2>
     <div class="card">
       <div class="drop" id="evdrop">Tap to choose a picture</div>
@@ -84,8 +123,8 @@ summary{padding:12px 14px;cursor:pointer;font-size:14px;color:var(--muted)}
     <h2>SITE SETTINGS</h2>
     <div class="card">
       <label class="fl" for="sf" style="margin-top:0">Footer text (for example © 2027 EMPIRE EDU HUB · AGB_EMPIRE)</label><input type="text" id="sf" maxlength="150">
-      <label class="fl" for="sw">WhatsApp number (opens WhatsApp when clicked)</label><input type="text" id="sw" maxlength="20" placeholder="08130238422">
-      <label class="fl" for="sc">Call number (starts a phone call when clicked)</label><input type="text" id="sc" maxlength="20" placeholder="08081659466">
+      <label class="fl" for="sw">Phone number 1 (works for WhatsApp and Call)</label><input type="text" id="sw" maxlength="20" placeholder="08130238422">
+      <label class="fl" for="sc">Phone number 2 (works for WhatsApp and Call)</label><input type="text" id="sc" maxlength="20" placeholder="08081659466">
       <div class="row"><button class="btn gold" id="ssave" type="button">Save settings</button></div>
       <p class="msg" id="smsg"></p>
     </div>
@@ -164,30 +203,102 @@ summary{padding:12px 14px;cursor:pointer;font-size:14px;color:var(--muted)}
     $('pr').textContent=pr.length+' review'+(pr.length===1?'':'s')+' live';
     fill($('pql'),pq,function(x){return pubItem('question',x);},'None yet.');
     fill($('prl'),pr,function(x){return pubItem('review',x);},'None yet.');
+    icons=d.icons||{};services=d.services||[];drawServices();drawPicker();
     var pe=d.published.events||[];
     $('pe').textContent=pe.length+' event'+(pe.length===1?'':'s')+' saved (the newest 4 show on the site)';
     fill($('pel'),pe,function(x){return pubItem('event',x);},'None yet. The first event on your site comes from events.js.');
     if(!$('sf').getAttribute('data-set')){
       var st=d.settings||{};
       $('sf').value=st.footer||'© 2026 EMPIRE EDU HUB · AGB_EMPIRE';
-      $('sw').value=st.whatsapp||'08130238422';
-      $('sc').value=st.call||'08081659466';
+      $('sw').value=st.phone1||'08130238422';
+      $('sc').value=st.phone2||'08081659466';
       $('sf').setAttribute('data-set','1');
     }
   }
+
+  /* ---------- services ---------- */
+  var icons={},services=[],sel={id:'',icon:'globe',img:'',emoji:'',color:'green'};
+  var COLS={green:'#34D399',gold:'#F5B942',teal:'#5EEAD4',orange:'#FB923C'};
+  function svgOf(inner){var n='http://www.w3.org/2000/svg',v=document.createElementNS(n,'svg');v.setAttribute('viewBox','0 0 24 24');v.innerHTML=inner||'';return v;}
+  function iconBox(x,color){
+    var b=el('span','ic');if(color)b.style.color=COLS[color]||COLS.green;
+    if(x.img){var im=el('img');im.alt='';im.src=x.img;b.appendChild(im);}
+    else if(x.emoji){b.textContent=x.emoji;}
+    else b.appendChild(svgOf(icons[x.icon]||icons.globe));
+    return b;
+  }
+  function drawServices(){
+    var box=$('svl');box.textContent='';
+    if(!services.length){box.appendChild(el('p','empty','No services yet. Add one below.'));return;}
+    services.forEach(function(x,i){
+      var r=el('div','sv');r.appendChild(iconBox(x,x.color));r.appendChild(el('span','t',x.title));
+      var m=el('div','mini');
+      function mk(txt,fn,dis,title){var b=el('button','btn sq',txt);b.type='button';b.title=title;b.disabled=dis;b.onclick=fn;m.appendChild(b);}
+      mk('↑',function(){act({action:'moveService',id:x.id,dir:'up'});},i===0,'Move up');
+      mk('↓',function(){act({action:'moveService',id:x.id,dir:'down'});},i===services.length-1,'Move down');
+      var ed=el('button','btn sm2','Edit');ed.type='button';ed.onclick=function(){editService(x);};m.appendChild(ed);
+      var rm=el('button','btn sm2','Remove');rm.type='button';
+      rm.onclick=function(){if(confirm('Remove "'+x.title+'" from the site?'))act({action:'removeService',id:x.id},rm);};m.appendChild(rm);
+      r.appendChild(m);box.appendChild(r);
+    });
+  }
+  function drawPicker(){
+    var g=$('igrid');g.textContent='';
+    Object.keys(icons).forEach(function(k){
+      var b=el('button');b.type='button';b.title=k;b.appendChild(svgOf(icons[k]));
+      if(!sel.img&&!sel.emoji&&sel.icon===k)b.className='on';
+      b.onclick=function(){sel.icon=k;sel.img='';sel.emoji='';$('sve').value='';drawPicker();};
+      g.appendChild(b);
+    });
+    var c=$('cols');c.textContent='';
+    Object.keys(COLS).forEach(function(k){
+      var b=el('button',sel.color===k?'on':'');b.type='button';b.style.background=COLS[k];b.title=k;
+      b.onclick=function(){sel.color=k;drawPicker();};c.appendChild(b);
+    });
+    var pv=$('svprev');pv.textContent='';pv.style.color=COLS[sel.color];
+    var tmp=iconBox(sel,sel.color);while(tmp.firstChild)pv.appendChild(tmp.firstChild);
+  }
+  function resetService(){
+    sel={id:'',icon:'globe',img:'',emoji:'',color:'green'};
+    $('svt').value='';$('sve').value='';$('svfile').value='';
+    $('svhead').textContent='ADD A NEW SERVICE';$('svsave').textContent='Add service';$('svcancel').style.display='none';
+    drawPicker();
+  }
+  function editService(x){
+    sel={id:x.id,icon:x.icon||'globe',img:x.img||'',emoji:x.emoji||'',color:x.color||'green'};
+    $('svt').value=x.title;$('sve').value=x.emoji||'';
+    $('svhead').textContent='EDITING: '+x.title;$('svsave').textContent='Save changes';$('svcancel').style.display='';
+    drawPicker();$('svform').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  $('svcancel').onclick=function(){resetService();note('svmsg','');};
+  $('sve').oninput=function(){sel.emoji=this.value.trim();if(sel.emoji)sel.img='';drawPicker();};
+  $('svup').onclick=function(){$('svfile').click();};
+  $('svfile').onchange=function(){
+    var f=this.files[0];if(!f)return;
+    shrink(f,function(u){
+      if(!u){note('svmsg','That picture could not be read. Try another one.');return;}
+      sel.img=u;sel.emoji='';$('sve').value='';note('svmsg','');drawPicker();
+    },96,'image/png');
+  };
+  $('svsave').onclick=function(){
+    var b=$('svsave');b.disabled=true;note('svmsg','');
+    api({action:'saveService',id:sel.id,title:$('svt').value,icon:sel.icon,img:sel.img,emoji:sel.emoji,color:sel.color})
+      .then(function(){b.disabled=false;resetService();note('svmsg','Saved. It is now live on your site.',true);return load();})
+      .catch(function(e){b.disabled=false;note('svmsg',e.message);});
+  };
   function load(){return api({action:'list'}).then(function(d){$('login').style.display='none';$('app').style.display='block';draw(d);});}
   function login(){
     pw=$('pw').value;$('lmsg').textContent='';
     load().then(function(){sessionStorage.setItem('adminpw',pw);}).catch(function(e){pw='';$('lmsg').textContent=e.message;});
   }
   var evImage='';
-  function shrink(file,cb){
+  function shrink(file,cb,size,type){
     var img=new Image(),url=URL.createObjectURL(file);
     img.onload=function(){
-      var max=900,k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
+      var max=size||900,k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
       c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
       c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
-      cb(c.toDataURL('image/jpeg',0.8));
+      cb(type?c.toDataURL(type):c.toDataURL('image/jpeg',0.8));
     };
     img.onerror=function(){cb(null);};
     img.src=url;
@@ -212,10 +323,11 @@ summary{padding:12px 14px;cursor:pointer;font-size:14px;color:var(--muted)}
   };
   $('ssave').onclick=function(){
     var b=$('ssave');b.disabled=true;note('smsg','');
-    api({action:'saveSettings',footer:$('sf').value,whatsapp:$('sw').value,call:$('sc').value})
+    api({action:'saveSettings',footer:$('sf').value,phone1:$('sw').value,phone2:$('sc').value})
       .then(function(){b.disabled=false;note('smsg','Saved. Refresh your site to see it.',true);})
       .catch(function(e){b.disabled=false;note('smsg',e.message);});
   };
+  resetService();
   $('go').onclick=login;
   $('pw').addEventListener('keydown',function(e){if(e.key==='Enter')login();});
   $('out').onclick=function(){sessionStorage.removeItem('adminpw');location.reload();};
