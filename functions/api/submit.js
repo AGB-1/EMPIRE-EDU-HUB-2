@@ -35,7 +35,19 @@ export async function onRequestPost({ request, env }) {
   }
 
   item.id = type[0] + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  await env.HUB.put("pending:" + item.id, JSON.stringify(item));
+
+  if (type === "review") {
+    /* Reviews go live straight away. You can remove any of them in admin > Already published. */
+    const list = (await env.HUB.get("pub:reviews", "json")) || [];
+    list.unshift({
+      id: item.id, name: item.name, institution: item.institution,
+      rating: item.rating, review: item.review, createdAt: item.createdAt
+    });
+    await env.HUB.put("pub:reviews", JSON.stringify(list.slice(0, 200)));
+  } else {
+    /* Questions still wait for your answer in admin. */
+    await env.HUB.put("pending:" + item.id, JSON.stringify(item));
+  }
   await env.HUB.put(rlKey, JSON.stringify({ t: Date.now() }), { expirationTtl: 60 });
   return json({ ok: true });
 }
