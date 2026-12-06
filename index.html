@@ -108,7 +108,7 @@ details[open] .chev{transform:rotate(90deg)}
 .rev .rs{color:var(--gold);font-size:16px;letter-spacing:2px}
 .rev p{margin:4px 0 6px;color:var(--text);font-size:14px}
 .rev span.who{color:var(--muted);font-size:13px}
-.rform{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:12px;display:none;gap:8px;margin-top:10px}
+.rform{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:12px;display:grid;gap:8px;margin-top:10px}
 .rform h3{margin:0;font-size:16px;font-weight:600;color:#fff}
 .rform .f{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
 .rform input[type=text],.rform textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:9px 11px;color:var(--text);font:inherit;font-size:15px}
@@ -307,7 +307,6 @@ window.HUB=fetch('/api/public').then(function(r){if(!r.ok)throw 0;return r.json(
 
   <div class="rbtns">
     <button class="btn" type="button" id="more" style="display:none">Show more reviews</button>
-    <button class="btn main" type="button" id="wbtn" aria-expanded="false" aria-controls="rform">Write a review</button>
   </div>
 
   <form class="rform" id="rform" name="reviews" method="POST">
@@ -348,19 +347,13 @@ window.HUB=fetch('/api/public').then(function(r){if(!r.ok)throw 0;return r.json(
     });
     render();
   }).catch(function(){});
-  var f=document.getElementById('rform'),b=document.getElementById('wbtn');
-  b.addEventListener('click',function(){
-    var open=f.style.display==='grid';
-    f.style.display=open?'none':'grid';
-    b.setAttribute('aria-expanded',String(!open));
-    b.textContent=open?'Write a review':'Close';
-  });
+  var f=document.getElementById('rform');
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var d=new FormData(f);
     var body={type:'review',rating:d.get('rating'),name:d.get('name'),institution:d.get('institution'),review:d.get('review'),website:d.get('website')};
     fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-      .then(function(r){if(!r.ok)throw 0;f.style.display='none';b.style.display='none';document.getElementById('err').style.display='none';document.getElementById('thanks').style.display='block';})
+      .then(function(r){if(!r.ok)throw 0;f.style.display='none';document.getElementById('err').style.display='none';document.getElementById('thanks').style.display='block';})
       .catch(function(){document.getElementById('err').style.display='block';});
   });
 })();
