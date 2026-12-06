@@ -38,11 +38,11 @@ h1{font-size:clamp(28px,6vw,40px);line-height:1.15;font-weight:600;margin:16px 0
 section{padding:10px 18px 18px}
 h2{font-size:13px;font-weight:500;color:var(--dim);margin:0 0 14px;letter-spacing:.5px}
 
-.qa{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
-.qa .meta{margin:0 0 4px;font-size:13px;color:var(--gold);font-weight:500}
-.qa h3{margin:0 0 10px;font-size:17px;font-weight:600;color:#fff}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.qa .meta{margin:0 0 2px;font-size:12px;color:var(--gold);font-weight:500}
+.qa h3{margin:0 0 6px;font-size:15px;line-height:1.35;font-weight:600;color:#fff}
 .qa .al{margin:0 0 2px;font-size:12px;color:var(--green);font-weight:500}
-.qa .ans{margin:0;color:var(--muted);font-size:15px;white-space:pre-line}
+.qa .ans{margin:0;color:var(--muted);font-size:14px;line-height:1.45;white-space:pre-line}
 .empty{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--muted)}
 .rbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 
@@ -96,7 +96,7 @@ window.HUB=fetch('/api/public').then(function(r){if(!r.ok)throw 0;return r.json(
   <h2>Recent answers</h2>
   <div id="qlist"></div>
   <div class="empty" id="qempty" style="display:none">No answers yet. Be the first to ask a question below.</div>
-  <div class="rbtns"><button class="btn" type="button" id="qmore" style="display:none">Show more questions</button></div>
+  <div class="rbtns"><button class="btn" type="button" id="qmore" style="display:none">Show all questions</button></div>
 </section>
 <script src="questions.js"></script>
 <script>
@@ -122,7 +122,7 @@ window.HUB=fetch('/api/public').then(function(r){if(!r.ok)throw 0;return r.json(
     more.style.display=cards.length>shown?'inline-flex':'none';
     empty.style.display=cards.length?'none':'';
   }
-  more.addEventListener('click',function(){shown+=5;render();});
+  more.addEventListener('click',function(){shown=cards.length;render();});
   var manual=window.QUESTIONS||[];
   build(manual);
   window.HUB.then(function(d){
